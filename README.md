@@ -1,8 +1,7 @@
-# ING_plugins — ING legacy（WPF）插件集
+# ING_plugins — ING 插件集
 
 这是一组面向 **ING legacy / 第一代 WPF 版（1.17）** 的独立插件源码与发行包。插件只加载到 ING 的插件体系中，不修改 ING 安装目录里的程序文件；各插件运行时的行为见下文对应章节。
 
-- 作者：yoyokirby
 - 目标版本：ING 1.17 legacy（Windows / .NET Framework 4.8 / WPF）
 - ING：https://github.com/amatukaze/ing
 
