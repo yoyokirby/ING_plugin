@@ -6,6 +6,23 @@
 - 目标版本：ING 1.17 legacy（Windows / .NET Framework 4.8 / WPF）
 - ING：https://github.com/amatukaze/ing
 
+## 0. 简介
+本段为人工编写。
+当前提供以下自用插件，请按个人需求选择。
+
+QuestEnhance：加载任务列表时自动刷掉在其他客户端已提交的任务，与其他(如手机端)并用时重刷任务无需重启浏览器。并提供按id屏蔽任务功能(默认关闭)
+
+SortieReconLog：在战斗剧透画面提示6-3的航空侦查资源结果，以备F5。
+<img width="485" height="400" alt="Snipaste_2026-12-22_17-52-44" src="https://github.com/user-attachments/assets/46e6fcf8-1080-478c-bbbb-52157e99d62d" />
+
+TabLayout：允许在不影响主界面的情况下修改战斗剧透画面的横竖排版，并记忆当前布局，重启后自动恢复布局。
+
+EquipmentIconFix：提供新版本装备图标，用户亦可在文件中自行替换或删除对应svg。并支持区分爆雷/投射机、水侦/水爆
+<img width="216" height="114" alt="Snipaste_2026-12-22_19-00-24" src="https://github.com/user-attachments/assets/efc77bc0-6092-4f1b-8f17-74c6d3cedb04" />
+<img width="161" height="167" alt="Snipaste_2026-12-22_19-00-13" src="https://github.com/user-attachments/assets/64d57b09-2a3c-4d0b-bf0f-86bb9f32a487" />
+<img width="1013" height="113" alt="Snipaste_2026-12-22_18-59-58" src="https://github.com/user-attachments/assets/c271c108-da02-4d8c-8b39-92578679b07c" />
+
+GameViewFix：修正2026-12更新后游戏画面有滚动条的问题。
 
 ## 1. 包目录
 
