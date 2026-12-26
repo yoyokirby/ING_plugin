@@ -8,28 +8,37 @@
 ## 0. 简介
 本段为人工编写。
 当前提供以下自用插件，请按个人需求选择。
-
-QuestEnhance：加载任务列表时自动刷掉在其他客户端已提交的任务，与其他(如手机端)并用时重刷任务无需重启浏览器。并提供按id屏蔽任务功能(默认关闭)
-
-SortieReconLog：在战斗剧透画面提示6-3的航空侦查资源结果，以备F5。
-<img width="485" height="400" alt="Snipaste_2026-12-22_17-52-44" src="https://github.com/user-attachments/assets/46e6fcf8-1080-478c-bbbb-52157e99d62d" />
-
-TabLayout：允许在不影响主界面的情况下修改战斗剧透画面的横竖排版，并记忆当前布局，重启后自动恢复布局。
-
-EquipmentIconFix：提供新版本装备图标，用户亦可在文件中自行替换或删除对应svg。并支持区分爆雷/投射机、水侦/水爆
-<img width="216" height="114" alt="Snipaste_2026-12-22_19-00-24" src="https://github.com/user-attachments/assets/efc77bc0-6092-4f1b-8f17-74c6d3cedb04" />
-<img width="161" height="167" alt="Snipaste_2026-12-22_19-00-13" src="https://github.com/user-attachments/assets/64d57b09-2a3c-4d0b-bf0f-86bb9f32a487" />
-<img width="1013" height="113" alt="Snipaste_2026-12-22_18-59-58" src="https://github.com/user-attachments/assets/c271c108-da02-4d8c-8b39-92578679b07c" />
-
 GameViewFix：修正2026-12更新后游戏画面有滚动条的问题。
 
-## 1. 包目录
+EquipmentIconFix：提供新版本装备图标，用户亦可在文件中自行替换或删除对应svg。并支持区分爆雷/投射机、水侦/水爆<br>
+<img width="216" height="114" alt="Snipaste_2026-12-22_19-00-24" src="https://github.com/user-attachments/assets/efc77bc0-6092-4f1b-8f17-74c6d3cedb04" /><br>
+<img width="161" height="167" alt="Snipaste_2026-12-22_19-00-13" src="https://github.com/user-attachments/assets/64d57b09-2a3c-4d0b-bf0f-86bb9f32a487" /><br>
+<img width="1013" height="113" alt="Snipaste_2026-12-22_18-59-58" src="https://github.com/user-attachments/assets/c271c108-da02-4d8c-8b39-92578679b07c" /><br>
 
-本次上传包含以下文件（都放在同一目录）：
+SortieReconLog：在战斗剧透画面提示6-3的航空侦查资源结果，以备F5。<br>
+<img width="485" height="400" alt="Snipaste_2026-12-22_17-52-44" src="https://github.com/user-attachments/assets/46e6fcf8-1080-478c-bbbb-52157e99d62d" />
+
+TabLayout：允许在不影响主界面的情况下修改战斗剧透画面的横竖排版，并记忆当前布局和挂靠插件窗口，重启后自动恢复布局。
+
+QuestEnhance：加载任务列表时自动刷掉在其他客户端已提交的任务，与其他(如手机端)并用时重刷任务无需重启浏览器。并提供按id屏蔽任务功能(默认关闭)。支持出击海域关键字替换和出击阵容检查(默认关闭)。
+
+RoutePrediction：出击路线预测。
+
+ExpeditionCheck：远征成功率检查。
+
+SlotItemCheck：自定义装备数量检查，用于检查周期型拆装备任务要求。
+
+NosakiAlarm：基于明石倒计时接口，支持野埼的15/30分钟倒计时。
+
+UseItemCheck：查看当前拥有的道具数量。
+
+ShipAndFleetAdvancedStatus：支持显示舰船开幕反潜、喷进弹幕、对空CI、射程。支持计算舰队触接率、夜侦率、对空CI率、烟幕率、两种TP运输值(在总属性值中)。各项数据可分别开关显示。
+
+## 1. 目录
+
 
 | 文件 | 内容 |
 |---|---|
-| `ING_plugins-source-2026-12-26.zip` | 源码包：11 个插件的源码、构建脚本、测试以及必要的构建/发行资源；根目录为 `ING_plugins/`，正文即本说明。 |
 | `GameViewFix-1.0.0.zip` | 已编译发行包，内含 `GameViewFix/HeavenlyWind.Plugin.GameViewFix.dll`。 |
 | `EquipmentIconFix-1.2.0.zip` | 已编译发行包，内含插件 DLL、`icons/`、`variants/` 和说明。 |
 | `SortieReconLog-1.1.1.zip` | 已编译发行包，内含插件 DLL 和说明。 |
@@ -41,8 +50,6 @@ GameViewFix：修正2026-12更新后游戏画面有滚动条的问题。
 | `NosakiAlarm-1.0.2.zip` | 已编译发行包，内含插件 DLL、说明和许可证/声明。 |
 | `UseItemCheck-1.1.1.zip` | 已编译发行包，内含插件 DLL、说明、`item_positions.json` 和 `icons/` 图标目录。 |
 | `ShipAndFleetAdvancedStatus-1.3.1.zip` | 已编译发行包，内含 `Ship&FleetAdvancedStatus/` 目录、DLL 和说明。 |
-| `README.md` | 本说明文档（源码包中也有一份）。 |
-| `SHA256SUMS.txt` | 以上 zip 与本说明文件的 SHA-256 校验值。 |
 
 ## 2. 插件与版本
 
