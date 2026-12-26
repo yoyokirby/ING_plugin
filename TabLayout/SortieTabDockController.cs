@@ -25,7 +25,9 @@ namespace Sakuno.KanColle.Amatsukaze.Plugin.TabLayout
     {
         const int TimerIntervalMilliseconds = 500;
         const int ClearConfirmationTicks = 2;
+        const int ToolClearConfirmationTicks = 2;
         const string DockStateStoreKey = "tablayout.sortie.dock";
+        const string SideToolsStoreKey = "tablayout.side.tools";
         const string GameInformationViewTypeName = "Sakuno.KanColle.Amatsukaze.Views.GameInformation";
 
         static readonly object InstanceLock = new object();
@@ -39,6 +41,14 @@ namespace Sakuno.KanColle.Amatsukaze.Plugin.TabLayout
         double _savedWidth;
         bool _handledThisSession;
         int _rightDockMissingTicks;
+
+        bool _hasSavedTools;
+        double _savedToolWidth;
+        readonly List<string> _savedToolNames = new List<string>();
+        bool _toolsHandledThisSession;
+        int _toolMissingTicks;
+        DateTime _toolRestoreGraceUtc;
+
         DateTime _lastWaitingLogUtc;
         string _lastWaitingLogMessage;
 
@@ -107,10 +117,19 @@ namespace Sakuno.KanColle.Amatsukaze.Plugin.TabLayout
 
             double width;
             var hasSaved = TryLoadSavedDock(out width);
+            double toolWidth;
+            List<string> toolNames;
+            var hasSavedTools = TryLoadSavedToolDock(out toolWidth, out toolNames);
             lock (_stateLock)
             {
                 _hasSavedRightDock = hasSaved;
                 _savedWidth = hasSaved ? width : 0;
+
+                _savedToolNames.Clear();
+                if (hasSavedTools && toolNames != null)
+                    _savedToolNames.AddRange(toolNames);
+                _hasSavedTools = _savedToolNames.Count > 0;
+                _savedToolWidth = hasSavedTools ? toolWidth : 0;
             }
 
             _timer = new DispatcherTimer(DispatcherPriority.Background, _dispatcher)
@@ -120,7 +139,8 @@ namespace Sakuno.KanColle.Amatsukaze.Plugin.TabLayout
             _timer.Tick += OnTimerTick;
             _timer.Start();
 
-            TabLayoutLog.Write("Dock controller initialized; saved=" + (hasSaved ? DescribeDock(width) : "none"));
+            TabLayoutLog.Write("Dock controller initialized; saved=" + (hasSaved ? DescribeDock(width) : "none") +
+                "; tools=" + (_hasSavedTools ? DescribeToolDock(_savedToolWidth, toolNames) : "none"));
         }
 
         void OnTimerTick(object sender, EventArgs e)
@@ -170,6 +190,13 @@ namespace Sakuno.KanColle.Amatsukaze.Plugin.TabLayout
 
             var host = FindSortieHost(targetZone, context.SortieItem);
             var rightDocked = host != null && host != context.SourceControl && IsRightDocked(host, targetZone);
+
+            var sortieRestorePending = _hasSavedRightDock && !_handledThisSession;
+            if (_hasSavedTools && !_toolsHandledThisSession && !sortieRestorePending)
+                TryRestoreSavedTools(targetZone, context);
+
+            if (!_hasSavedTools || _toolsHandledThisSession)
+                CaptureSideTools(targetZone, context);
 
             if (!_hasSavedRightDock)
             {
@@ -378,6 +405,500 @@ namespace Sakuno.KanColle.Amatsukaze.Plugin.TabLayout
             }
         }
 
+        void TryRestoreSavedTools(DockableZone targetZone, GameInformationContext context)
+        {
+            var toolPanes = context != null ? context.ToolPanes : null;
+            if (toolPanes == null)
+                return;
+
+            List<string> savedNames;
+            double savedToolWidth;
+            double savedSortieWidth;
+            lock (_stateLock)
+            {
+                savedNames = new List<string>(_savedToolNames);
+                savedToolWidth = _savedToolWidth;
+                savedSortieWidth = _savedWidth;
+            }
+            if (savedNames.Count == 0)
+                return;
+
+            var rightHosts = FindRightDockedHosts(targetZone, context.SourceControl);
+            AdvancedTabControl targetHost = null;
+            for (var i = 0; i < rightHosts.Count; i++)
+            {
+                if (HostContainsAnyTool(rightHosts[i], toolPanes))
+                {
+                    targetHost = rightHosts[i];
+                    break;
+                }
+            }
+
+            if (targetHost == null)
+            {
+                var sortieHost = FindSortieHost(targetZone, context.SortieItem);
+                if (sortieHost != null && sortieHost != context.SourceControl &&
+                    IsRightDocked(sortieHost, targetZone))
+                {
+                    targetHost = sortieHost;
+                }
+            }
+
+            var toolsToAdd = new List<object>();
+            for (var i = 0; i < savedNames.Count; i++)
+            {
+                var tool = FindToolByName(toolPanes, savedNames[i]);
+                if (tool == null)
+                    continue;
+                if (IsToolInAnyHost(tool, rightHosts))
+                    continue;
+                if (ContainsReference(toolsToAdd, tool))
+                    continue;
+                toolsToAdd.Add(tool);
+            }
+
+            if (toolsToAdd.Count > 0)
+            {
+                if (targetHost == null)
+                {
+                    var width = savedToolWidth > 0 ? savedToolWidth : savedSortieWidth;
+                    if (width <= 0)
+                        width = 400;
+                    if (!TryDockToolItemsToRight(
+                        targetZone,
+                        targetZone.Content,
+                        context.SourceControl,
+                        toolsToAdd,
+                        width))
+                    {
+                        return;
+                    }
+                }
+                else
+                {
+                    if (!AddToolsToHost(targetHost, toolsToAdd))
+                        return;
+                }
+
+                RemoveToolsFromMain(context, toolsToAdd);
+            }
+
+            lock (_stateLock)
+            {
+                _toolsHandledThisSession = true;
+                _toolMissingTicks = 0;
+                _toolRestoreGraceUtc = DateTime.UtcNow.AddSeconds(2);
+            }
+
+            TabLayoutLog.Write("Restored side-docked tools: " +
+                DescribeToolNames(GetToolNames(toolsToAdd)) + "; width=" +
+                savedToolWidth.ToString("0.##", CultureInfo.InvariantCulture) + " DIP");
+            RaiseStateChanged();
+        }
+
+        internal static List<string> GetToolNames(IList tools)
+        {
+            var names = new List<string>();
+            if (tools == null)
+                return names;
+
+            for (var i = 0; i < tools.Count; i++)
+            {
+                var name = GetToolName(tools[i]);
+                if (!string.IsNullOrEmpty(name) && !names.Contains(name))
+                    names.Add(name);
+            }
+            return names;
+        }
+
+        void CaptureSideTools(DockableZone targetZone, GameInformationContext context)
+        {
+            var toolPanes = context != null ? context.ToolPanes : null;
+            if (toolPanes == null)
+                return;
+
+            var names = new List<string>();
+            var width = 0.0;
+            var hosts = FindRightDockedHosts(targetZone, context.SourceControl);
+            for (var i = 0; i < hosts.Count; i++)
+            {
+                var host = hosts[i];
+                var hostHasTools = false;
+                foreach (var item in EnumerateHostItems(host))
+                {
+                    if (!IsToolPane(item, toolPanes))
+                        continue;
+
+                    hostHasTools = true;
+                    var name = GetToolName(item);
+                    if (!string.IsNullOrEmpty(name) && !names.Contains(name))
+                        names.Add(name);
+                }
+
+                if (hostHasTools && width <= 0 && host.ActualWidth > 0)
+                    width = host.ActualWidth;
+            }
+
+            if (names.Count > 0)
+            {
+                lock (_stateLock)
+                {
+                    _toolsHandledThisSession = true;
+                    _toolMissingTicks = 0;
+                }
+
+                if (width <= 0)
+                    return;
+
+                bool changed;
+                lock (_stateLock)
+                {
+                    changed = !_hasSavedTools ||
+                        Math.Abs(_savedToolWidth - width) >= 0.5 ||
+                        !NamesEqual(_savedToolNames, names);
+
+                    if (changed)
+                    {
+                        _hasSavedTools = true;
+                        _savedToolWidth = width;
+                        _savedToolNames.Clear();
+                        _savedToolNames.AddRange(names);
+                    }
+                }
+
+                if (changed)
+                {
+                    SaveToolDockState(names, width);
+                    TabLayoutLog.Write("Captured side-docked tools: " + DescribeToolDock(width, names));
+                    RaiseStateChanged();
+                }
+                return;
+            }
+
+            bool hasSaved;
+            bool handled;
+            lock (_stateLock)
+            {
+                hasSaved = _hasSavedTools;
+                handled = _toolsHandledThisSession;
+            }
+
+            if (!hasSaved || !handled)
+                return;
+
+            if (DateTime.UtcNow < _toolRestoreGraceUtc)
+                return;
+
+            _toolMissingTicks++;
+            if (_toolMissingTicks >= ToolClearConfirmationTicks)
+            {
+                _toolMissingTicks = 0;
+                ClearSavedToolDock();
+            }
+        }
+
+        void ClearSavedToolDock()
+        {
+            lock (_stateLock)
+            {
+                _hasSavedTools = false;
+                _savedToolWidth = 0;
+                _savedToolNames.Clear();
+                _toolsHandledThisSession = false;
+                _toolMissingTicks = 0;
+            }
+
+            try
+            {
+                DataStore.Delete(SideToolsStoreKey);
+            }
+            catch (Exception exception)
+            {
+                TabLayoutLog.Write("Deleting saved side tools failed: " + exception.Message);
+            }
+
+            TabLayoutLog.Write("Side-docked tools were removed; cleared saved tool list.");
+            RaiseStateChanged();
+        }
+
+        internal static bool TryDockToolItemsToRight(
+            DockableZone targetZone,
+            object oldContent,
+            AdvancedTabControl sourceControl,
+            IList tools,
+            double width)
+        {
+            if (targetZone == null || oldContent == null || sourceControl == null ||
+                tools == null || tools.Count == 0 || width <= 0 ||
+                targetZone.DockingController == null)
+            {
+                return false;
+            }
+
+            AdvancedTabControl newHost = null;
+            DockGroup newGroup = null;
+            var contentChanged = false;
+
+            try
+            {
+                newHost = targetZone.DockingController.CreateHost(sourceControl, null);
+                if (newHost == null)
+                    return false;
+
+                newGroup = new DockGroup
+                {
+                    Orientation = Orientation.Horizontal,
+                };
+                newGroup.FirstItem = oldContent;
+                newGroup.SecondItem = newHost;
+                newGroup.SecondItemLength = new GridLength(width, GridUnitType.Pixel);
+
+                for (var i = 0; i < tools.Count; i++)
+                    newHost.Items.Add(tools[i]);
+                newHost.SelectedItem = tools[0];
+
+                targetZone.SetCurrentValue(ContentControl.ContentProperty, newGroup);
+                contentChanged = true;
+                TabLayoutLog.Write("Moved side tools to a right-side DockGroup; width=" +
+                    width.ToString("0.##", CultureInfo.InvariantCulture) + " DIP");
+                return true;
+            }
+            catch (Exception exception)
+            {
+                TabLayoutLog.Write("Restoring side tools failed: " + exception);
+
+                try
+                {
+                    if (contentChanged)
+                        targetZone.SetCurrentValue(ContentControl.ContentProperty, oldContent);
+                }
+                catch (Exception rollbackException)
+                {
+                    TabLayoutLog.Write("Side tools rollback (content) failed: " + rollbackException.Message);
+                }
+
+                return false;
+            }
+        }
+
+        static bool AddToolsToHost(AdvancedTabControl host, IList tools)
+        {
+            if (host == null || tools == null || tools.Count == 0)
+                return true;
+
+            try
+            {
+                var source = host.ItemsSource as IList;
+                for (var i = 0; i < tools.Count; i++)
+                {
+                    var tool = tools[i];
+                    if (source != null)
+                    {
+                        if (FindItemIndex(source, tool) < 0)
+                            source.Add(tool);
+                    }
+                    else if (!host.Items.Contains(tool))
+                    {
+                        host.Items.Add(tool);
+                    }
+                }
+
+                if (host.SelectedItem == null && tools.Count > 0)
+                    host.SelectedItem = tools[0];
+                return true;
+            }
+            catch (Exception exception)
+            {
+                TabLayoutLog.Write("Adding saved tools to a side host failed: " + exception.Message);
+                return false;
+            }
+        }
+
+        static void RemoveToolsFromMain(GameInformationContext context, IList tools)
+        {
+            if (context == null || tools == null || tools.Count == 0)
+                return;
+
+            IList list = null;
+            try
+            {
+                list = context.SourceControl.ItemsSource as IList;
+                if (list == null)
+                    list = context.TabItems;
+                if (list == null)
+                    return;
+
+                for (var i = 0; i < tools.Count; i++)
+                {
+                    var index = FindItemIndex(list, tools[i]);
+                    if (index >= 0)
+                        list.RemoveAt(index);
+                }
+            }
+            catch (Exception exception)
+            {
+                TabLayoutLog.Write("Removing restored tools from the main tabs failed: " + exception.Message);
+            }
+        }
+
+        static List<AdvancedTabControl> FindRightDockedHosts(
+            DockableZone targetZone,
+            AdvancedTabControl sourceControl)
+        {
+            var result = new List<AdvancedTabControl>();
+            if (targetZone == null)
+                return result;
+
+            var controls = new List<AdvancedTabControl>();
+            FindDescendants(targetZone, controls);
+            for (var i = 0; i < controls.Count; i++)
+            {
+                var control = controls[i];
+                if (ReferenceEquals(control, sourceControl))
+                    continue;
+                if (IsRightDocked(control, targetZone))
+                    result.Add(control);
+            }
+            return result;
+        }
+
+        static bool HostContainsAnyTool(AdvancedTabControl host, IList toolPanes)
+        {
+            if (host == null || toolPanes == null)
+                return false;
+
+            foreach (var item in EnumerateHostItems(host))
+            {
+                if (IsToolPane(item, toolPanes))
+                    return true;
+            }
+            return false;
+        }
+
+        static bool IsToolInAnyHost(object tool, IList hosts)
+        {
+            if (tool == null || hosts == null)
+                return false;
+
+            for (var i = 0; i < hosts.Count; i++)
+            {
+                var host = hosts[i] as AdvancedTabControl;
+                if (host != null && ContainsItem(host, tool))
+                    return true;
+            }
+            return false;
+        }
+
+        static IEnumerable EnumerateHostItems(AdvancedTabControl host)
+        {
+            if (host == null)
+                return new object[0];
+
+            var source = host.ItemsSource;
+            if (source != null)
+                return source;
+            return host.Items;
+        }
+
+        static bool IsToolPane(object item, IList toolPanes)
+        {
+            if (item == null || toolPanes == null)
+                return false;
+
+            for (var i = 0; i < toolPanes.Count; i++)
+            {
+                if (ReferenceEquals(toolPanes[i], item))
+                    return true;
+            }
+            return false;
+        }
+
+        static object FindToolByName(IList toolPanes, string name)
+        {
+            if (toolPanes == null || string.IsNullOrEmpty(name))
+                return null;
+
+            for (var i = 0; i < toolPanes.Count; i++)
+            {
+                var tool = toolPanes[i];
+                if (string.Equals(GetToolName(tool), name, StringComparison.Ordinal))
+                    return tool;
+            }
+            return null;
+        }
+
+        static string GetToolName(object tool)
+        {
+            if (tool == null)
+                return null;
+
+            try
+            {
+                var property = tool.GetType().GetProperty("Name", BindingFlags.Public | BindingFlags.Instance);
+                return property != null ? property.GetValue(tool, null) as string : null;
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
+        static bool ContainsReference(IList list, object item)
+        {
+            return list != null && FindItemIndex(list, item) >= 0;
+        }
+
+        static bool NamesEqual(IList<string> left, IList<string> right)
+        {
+            if (left == null || right == null)
+                return false;
+            if (left.Count != right.Count)
+                return false;
+            for (var i = 0; i < left.Count; i++)
+            {
+                if (!string.Equals(left[i], right[i], StringComparison.Ordinal))
+                    return false;
+            }
+            return true;
+        }
+
+        internal string GetToolDockStatusText()
+        {
+            bool hasSaved;
+            bool handled;
+            double width;
+            List<string> names;
+            lock (_stateLock)
+            {
+                hasSaved = _hasSavedTools;
+                handled = _toolsHandledThisSession;
+                width = _savedToolWidth;
+                names = new List<string>(_savedToolNames);
+            }
+
+            if (!hasSaved)
+            {
+                return "尚未记录。打开工具页并把工具拖到右侧分栏并保持打开，插件会自动记住；下次启动会自动重新打开。";
+            }
+
+            var list = names.Count > 0 ? string.Join("、", names.ToArray()) : "无";
+            if (!handled)
+            {
+                return string.Format(
+                    CultureInfo.InvariantCulture,
+                    "已记录侧栏工具（{0}）：{1}；等待游戏界面加载后恢复。",
+                    names.Count,
+                    list);
+            }
+
+            return string.Format(
+                CultureInfo.InvariantCulture,
+                "已记录侧栏工具（{0}）：{1}，侧栏宽度约 {2:0} px；下次启动会自动重新打开。",
+                names.Count,
+                list,
+                width);
+        }
+
         void ClearSavedDock()
         {
             lock (_stateLock)
@@ -491,12 +1012,26 @@ namespace Sakuno.KanColle.Amatsukaze.Plugin.TabLayout
                     if (tabItems == null || sortieItem == null)
                         continue;
 
+                    IList toolPanes = null;
+                    var toolsProperty = type.GetProperty("Tools", BindingFlags.Public | BindingFlags.Instance);
+                    if (toolsProperty != null)
+                    {
+                        var tools = toolsProperty.GetValue(dataContext, null);
+                        if (tools != null)
+                        {
+                            var panesProperty = tools.GetType().GetProperty("ToolPanes", BindingFlags.Public | BindingFlags.Instance);
+                            if (panesProperty != null)
+                                toolPanes = panesProperty.GetValue(tools, null) as IList;
+                        }
+                    }
+
                     candidates.Add(new GameInformationContext
                     {
                         SourceControl = control,
                         ViewModel = dataContext,
                         TabItems = tabItems,
                         SortieItem = sortieItem,
+                        ToolPanes = toolPanes,
                         IsInGameInformationView = FindAncestorByTypeName(control, GameInformationViewTypeName) != null,
                     });
                 }
@@ -717,12 +1252,131 @@ namespace Sakuno.KanColle.Amatsukaze.Plugin.TabLayout
             return "right, width=" + width.ToString("0.##", CultureInfo.InvariantCulture) + " DIP";
         }
 
+        static bool TryLoadSavedToolDock(out double width, out List<string> names)
+        {
+            width = 0;
+            names = new List<string>();
+
+            try
+            {
+                byte[] content;
+                if (!DataStore.TryGet(SideToolsStoreKey, out content) || content == null)
+                    return false;
+
+                return TryParseToolDockState(Encoding.UTF8.GetString(content), out width, out names);
+            }
+            catch (Exception exception)
+            {
+                TabLayoutLog.Write("Loading saved side tools failed: " + exception.Message);
+                return false;
+            }
+        }
+
+        static void SaveToolDockState(IList<string> names, double width)
+        {
+            try
+            {
+                if (names == null || names.Count == 0)
+                {
+                    DataStore.Delete(SideToolsStoreKey);
+                    return;
+                }
+
+                DataStore.Set(SideToolsStoreKey, SerializeToolDockState(names, width));
+            }
+            catch (Exception exception)
+            {
+                TabLayoutLog.Write("Saving side tools failed: " + exception.Message);
+            }
+        }
+
+        internal static string SerializeToolDockState(IList<string> names, double width)
+        {
+            var builder = new StringBuilder();
+            builder.Append("right|")
+                .Append(width.ToString("0.##", CultureInfo.InvariantCulture));
+            if (names != null)
+            {
+                for (var i = 0; i < names.Count; i++)
+                {
+                    var name = names[i];
+                    if (string.IsNullOrEmpty(name))
+                        continue;
+                    builder.Append('|').Append(Uri.EscapeDataString(name));
+                }
+            }
+            return builder.ToString();
+        }
+
+        internal static bool TryParseToolDockState(
+            string text,
+            out double width,
+            out List<string> names)
+        {
+            width = 0;
+            names = new List<string>();
+
+            if (string.IsNullOrWhiteSpace(text))
+                return false;
+
+            var parts = text.Trim().Split('|');
+            if (parts.Length < 3)
+                return false;
+            if (!string.Equals(parts[0].Trim(), "right", StringComparison.OrdinalIgnoreCase))
+                return false;
+            if (!double.TryParse(parts[1].Trim(), NumberStyles.Float, CultureInfo.InvariantCulture, out width) ||
+                width <= 0)
+            {
+                return false;
+            }
+
+            for (var i = 2; i < parts.Length; i++)
+            {
+                string name;
+                try
+                {
+                    name = Uri.UnescapeDataString(parts[i]);
+                }
+                catch
+                {
+                    continue;
+                }
+
+                if (!string.IsNullOrEmpty(name) && !names.Contains(name))
+                    names.Add(name);
+            }
+
+            return names.Count > 0;
+        }
+
+        static string DescribeToolNames(IList<string> names)
+        {
+            if (names == null || names.Count == 0)
+                return "none";
+
+            var builder = new StringBuilder();
+            for (var i = 0; i < names.Count; i++)
+            {
+                if (i > 0)
+                    builder.Append("、");
+                builder.Append(names[i]);
+            }
+            return builder.ToString();
+        }
+
+        static string DescribeToolDock(double width, IList<string> names)
+        {
+            return "right, width=" + width.ToString("0.##", CultureInfo.InvariantCulture) +
+                " DIP, tools=[" + DescribeToolNames(names) + "]";
+        }
+
         internal sealed class GameInformationContext
         {
             internal AdvancedTabControl SourceControl;
             internal object ViewModel;
             internal IList TabItems;
             internal object SortieItem;
+            internal IList ToolPanes;
             internal bool IsInGameInformationView;
         }
     }

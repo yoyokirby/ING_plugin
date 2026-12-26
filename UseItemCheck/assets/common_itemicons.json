@@ -1,0 +1,1526 @@
+{
+    "frames": {
+        "common_itemicons_id_1": {
+            "frame": {
+                "x": 86,
+                "y": 162,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_2": {
+            "frame": {
+                "x": 166,
+                "y": 162,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_3": {
+            "frame": {
+                "x": 279,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_4": {
+            "frame": {
+                "x": 279,
+                "y": 80,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_10": {
+            "frame": {
+                "x": 279,
+                "y": 160,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_11": {
+            "frame": {
+                "x": 0,
+                "y": 243,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_12": {
+            "frame": {
+                "x": 80,
+                "y": 243,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_31": {
+            "frame": {
+                "x": 160,
+                "y": 243,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_32": {
+            "frame": {
+                "x": 240,
+                "y": 243,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_33": {
+            "frame": {
+                "x": 359,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_34": {
+            "frame": {
+                "x": 359,
+                "y": 80,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_44": {
+            "frame": {
+                "x": 359,
+                "y": 160,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_49": {
+            "frame": {
+                "x": 359,
+                "y": 240,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_50": {
+            "frame": {
+                "x": 0,
+                "y": 323,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_51": {
+            "frame": {
+                "x": 80,
+                "y": 323,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_52": {
+            "frame": {
+                "x": 160,
+                "y": 323,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_54": {
+            "frame": {
+                "x": 240,
+                "y": 323,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_55": {
+            "frame": {
+                "x": 320,
+                "y": 323,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_56": {
+            "frame": {
+                "x": 439,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_57": {
+            "frame": {
+                "x": 439,
+                "y": 80,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_58": {
+            "frame": {
+                "x": 439,
+                "y": 160,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_59": {
+            "frame": {
+                "x": 439,
+                "y": 240,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_60": {
+            "frame": {
+                "x": 439,
+                "y": 320,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_61": {
+            "frame": {
+                "x": 0,
+                "y": 403,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_62": {
+            "frame": {
+                "x": 80,
+                "y": 403,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_63": {
+            "frame": {
+                "x": 160,
+                "y": 403,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_64": {
+            "frame": {
+                "x": 240,
+                "y": 403,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_65": {
+            "frame": {
+                "x": 320,
+                "y": 403,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_66": {
+            "frame": {
+                "x": 400,
+                "y": 403,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_67": {
+            "frame": {
+                "x": 519,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_68": {
+            "frame": {
+                "x": 519,
+                "y": 80,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_69": {
+            "frame": {
+                "x": 519,
+                "y": 160,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_70": {
+            "frame": {
+                "x": 519,
+                "y": 240,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_71": {
+            "frame": {
+                "x": 519,
+                "y": 320,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_72": {
+            "frame": {
+                "x": 519,
+                "y": 400,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_73": {
+            "frame": {
+                "x": 0,
+                "y": 483,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_74": {
+            "frame": {
+                "x": 80,
+                "y": 483,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_75": {
+            "frame": {
+                "x": 160,
+                "y": 483,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_76": {
+            "frame": {
+                "x": 240,
+                "y": 483,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_77": {
+            "frame": {
+                "x": 320,
+                "y": 483,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_78": {
+            "frame": {
+                "x": 400,
+                "y": 483,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_80": {
+            "frame": {
+                "x": 480,
+                "y": 483,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_85": {
+            "frame": {
+                "x": 599,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_86": {
+            "frame": {
+                "x": 599,
+                "y": 80,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_87": {
+            "frame": {
+                "x": 599,
+                "y": 160,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_88": {
+            "frame": {
+                "x": 599,
+                "y": 240,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_89": {
+            "frame": {
+                "x": 599,
+                "y": 320,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_90": {
+            "frame": {
+                "x": 599,
+                "y": 400,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_91": {
+            "frame": {
+                "x": 599,
+                "y": 480,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_92": {
+            "frame": {
+                "x": 0,
+                "y": 563,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_93": {
+            "frame": {
+                "x": 80,
+                "y": 563,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_94": {
+            "frame": {
+                "x": 160,
+                "y": 563,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_95": {
+            "frame": {
+                "x": 240,
+                "y": 563,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_96": {
+            "frame": {
+                "x": 320,
+                "y": 563,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_97": {
+            "frame": {
+                "x": 400,
+                "y": 563,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_98": {
+            "frame": {
+                "x": 480,
+                "y": 563,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_99": {
+            "frame": {
+                "x": 560,
+                "y": 563,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_100": {
+            "frame": {
+                "x": 679,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_101": {
+            "frame": {
+                "x": 679,
+                "y": 80,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_102": {
+            "frame": {
+                "x": 679,
+                "y": 160,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_103": {
+            "frame": {
+                "x": 679,
+                "y": 240,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_104": {
+            "frame": {
+                "x": 679,
+                "y": 320,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_105": {
+            "frame": {
+                "x": 679,
+                "y": 400,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_701": {
+            "frame": {
+                "x": 679,
+                "y": 480,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_702": {
+            "frame": {
+                "x": 0,
+                "y": 162,
+                "w": 81,
+                "h": 76
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 81,
+                "h": 76
+            },
+            "sourceSize": {
+                "w": 81,
+                "h": 76
+            }
+        },
+        "common_itemicons_id_703": {
+            "frame": {
+                "x": 0,
+                "y": 0,
+                "w": 88,
+                "h": 76
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 88,
+                "h": 76
+            },
+            "sourceSize": {
+                "w": 88,
+                "h": 76
+            }
+        },
+        "common_itemicons_id_704": {
+            "frame": {
+                "x": 93,
+                "y": 0,
+                "w": 88,
+                "h": 76
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 88,
+                "h": 76
+            },
+            "sourceSize": {
+                "w": 88,
+                "h": 76
+            }
+        },
+        "common_itemicons_id_705": {
+            "frame": {
+                "x": 679,
+                "y": 560,
+                "w": 75,
+                "h": 75
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 75,
+                "h": 75
+            },
+            "sourceSize": {
+                "w": 75,
+                "h": 75
+            }
+        },
+        "common_itemicons_id_706": {
+            "frame": {
+                "x": 0,
+                "y": 81,
+                "w": 88,
+                "h": 76
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 88,
+                "h": 76
+            },
+            "sourceSize": {
+                "w": 88,
+                "h": 76
+            }
+        },
+        "common_itemicons_id_707": {
+            "frame": {
+                "x": 93,
+                "y": 81,
+                "w": 88,
+                "h": 76
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 88,
+                "h": 76
+            },
+            "sourceSize": {
+                "w": 88,
+                "h": 76
+            }
+        },
+        "common_itemicons_id_708": {
+            "frame": {
+                "x": 186,
+                "y": 0,
+                "w": 88,
+                "h": 76
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 88,
+                "h": 76
+            },
+            "sourceSize": {
+                "w": 88,
+                "h": 76
+            }
+        },
+        "common_itemicons_id_709": {
+            "frame": {
+                "x": 186,
+                "y": 81,
+                "w": 88,
+                "h": 76
+            },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": {
+                "x": 0,
+                "y": 0,
+                "w": 88,
+                "h": 76
+            },
+            "sourceSize": {
+                "w": 88,
+                "h": 76
+            }
+        }
+    },
+    "meta": {
+        "app": "https://github.com/Ensighten/spritesmith",
+        "image": "common_itemicons.png",
+        "format": "RGBA8888",
+        "size": {
+            "w": 754,
+            "h": 638
+        },
+        "scale": 1
+    },
+    "animations": {
+        "common_itemicons_id": [
+            "common_itemicons_id_10",
+            "common_itemicons_id_11",
+            "common_itemicons_id_12",
+            "common_itemicons_id_31",
+            "common_itemicons_id_32",
+            "common_itemicons_id_33",
+            "common_itemicons_id_34",
+            "common_itemicons_id_44",
+            "common_itemicons_id_49",
+            "common_itemicons_id_50",
+            "common_itemicons_id_51",
+            "common_itemicons_id_52",
+            "common_itemicons_id_54",
+            "common_itemicons_id_55",
+            "common_itemicons_id_56",
+            "common_itemicons_id_57",
+            "common_itemicons_id_58",
+            "common_itemicons_id_59",
+            "common_itemicons_id_60",
+            "common_itemicons_id_61",
+            "common_itemicons_id_62",
+            "common_itemicons_id_63",
+            "common_itemicons_id_64",
+            "common_itemicons_id_65",
+            "common_itemicons_id_66",
+            "common_itemicons_id_67",
+            "common_itemicons_id_68",
+            "common_itemicons_id_69",
+            "common_itemicons_id_70",
+            "common_itemicons_id_71",
+            "common_itemicons_id_72",
+            "common_itemicons_id_73",
+            "common_itemicons_id_74",
+            "common_itemicons_id_75",
+            "common_itemicons_id_76",
+            "common_itemicons_id_77",
+            "common_itemicons_id_78",
+            "common_itemicons_id_80",
+            "common_itemicons_id_85",
+            "common_itemicons_id_86",
+            "common_itemicons_id_87",
+            "common_itemicons_id_88",
+            "common_itemicons_id_89",
+            "common_itemicons_id_90",
+            "common_itemicons_id_91",
+            "common_itemicons_id_92",
+            "common_itemicons_id_93",
+            "common_itemicons_id_94",
+            "common_itemicons_id_95",
+            "common_itemicons_id_96",
+            "common_itemicons_id_97",
+            "common_itemicons_id_98",
+            "common_itemicons_id_99",
+            "common_itemicons_id_10",
+            "common_itemicons_id_10",
+            "common_itemicons_id_10",
+            "common_itemicons_id_10",
+            "common_itemicons_id_10",
+            "common_itemicons_id_10",
+            "common_itemicons_id_70",
+            "common_itemicons_id_70",
+            "common_itemicons_id_70",
+            "common_itemicons_id_70",
+            "common_itemicons_id_70",
+            "common_itemicons_id_70",
+            "common_itemicons_id_70",
+            "common_itemicons_id_70",
+            "common_itemicons_id_70"
+        ]
+    }
+}

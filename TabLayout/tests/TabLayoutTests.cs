@@ -24,6 +24,12 @@ namespace Sakuno.KanColle.Amatsukaze.ViewModels
     {
         public System.Collections.IList TabItems { get; set; }
         public object Sortie { get; set; }
+        public MockToolsViewModel Tools { get; set; }
+    }
+
+    sealed class MockToolsViewModel
+    {
+        public System.Collections.IList ToolPanes { get; set; }
     }
 }
 
@@ -42,6 +48,9 @@ namespace TabLayoutTests
             Run("SwitchesBattleTemplateWhenInitializedChanges", SwitchesBattleTemplateWhenInitializedChanges);
             Run("DocksSortieTabToRightWithSavedWidth", DocksSortieTabToRightWithSavedWidth);
             Run("FindsMainGameInformationTabControl", FindsMainGameInformationTabControl);
+            Run("SerializesSideToolDockState", SerializesSideToolDockState);
+            Run("DocksToolItemsToRightWithSavedWidth", DocksToolItemsToRightWithSavedWidth);
+            Run("UsesChineseToolNames", UsesChineseToolNames);
 
             Console.WriteLine("failures=" + Failures.Count);
             foreach (var failure in Failures)
@@ -175,10 +184,12 @@ namespace TabLayoutTests
                 new Application();
 
             var items = new ObservableCollection<object> { "Overview", "Sortie", "Quests" };
+            var toolPanes = new List<object> { new TestTool { Name = "远征检查" }, new TestTool { Name = "道具一览" } };
             var viewModel = new Sakuno.KanColle.Amatsukaze.ViewModels.MockGameInformationViewModel
             {
                 TabItems = items,
                 Sortie = items[1],
+                Tools = new Sakuno.KanColle.Amatsukaze.ViewModels.MockToolsViewModel { ToolPanes = toolPanes },
             };
 
             var source = new AdvancedTabControl
@@ -224,11 +235,77 @@ namespace TabLayoutTests
                 Assert(ReferenceEquals(context.SourceControl, source), "The main GameInformation tab control was not selected.");
                 Assert(!ReferenceEquals(context.SourceControl, movedHost), "The detached Sortie host was selected as the source.");
                 Assert(ReferenceEquals(context.SortieItem, sortie), "The Sortie item was not read from the view model.");
+                Assert(ReferenceEquals(context.ToolPanes, toolPanes), "The tool panes were not read from ToolsViewModel.");
             }
             finally
             {
                 window.Close();
             }
+        }
+
+        static void SerializesSideToolDockState()
+        {
+            var names = new List<string> { "远征检查", "道具一览", "a|b" };
+            var text = SortieTabDockController.SerializeToolDockState(names, 352.5);
+            double width;
+            List<string> parsed;
+            Assert(SortieTabDockController.TryParseToolDockState(text, out width, out parsed),
+                "The serialized side tool state could not be parsed.");
+            Assert(Math.Abs(width - 352.5) < 0.01, "The saved tool width changed.");
+            Assert(parsed.Count == 3, "The saved tool count changed.");
+            Assert(parsed[0] == "远征检查" && parsed[1] == "道具一览" && parsed[2] == "a|b",
+                "The saved tool names changed.");
+
+            Assert(!SortieTabDockController.TryParseToolDockState("", out width, out parsed),
+                "An empty tool state should be invalid.");
+            Assert(!SortieTabDockController.TryParseToolDockState("right|0|远征检查", out width, out parsed),
+                "A zero tool width should be invalid.");
+            Assert(!SortieTabDockController.TryParseToolDockState("left|300|远征检查", out width, out parsed),
+                "A non-right tool dock should be invalid.");
+        }
+
+        static void DocksToolItemsToRightWithSavedWidth()
+        {
+            var source = new AdvancedTabControl();
+            var oldContent = new DockGroup
+            {
+                Orientation = Orientation.Horizontal,
+            };
+            var zone = new DockableZone
+            {
+                DockingController = new TestDockingController(),
+                Content = oldContent,
+            };
+            var tools = new object[]
+            {
+                new TestTool { Name = "远征检查" },
+                new TestTool { Name = "道具一览" },
+            };
+
+            Assert(
+                SortieTabDockController.TryDockToolItemsToRight(zone, oldContent, source, tools, 333),
+                "TryDockToolItemsToRight returned false.");
+
+            var group = zone.Content as DockGroup;
+            Assert(group != null, "A tool DockGroup was not created.");
+            Assert(ReferenceEquals(group.FirstItem, oldContent), "The old tool content was not preserved on the left.");
+            Assert(group.SecondItemLength.Value == 333 &&
+                group.SecondItemLength.IsAbsolute, "The saved tool width was not applied.");
+
+            var host = group.SecondItem as AdvancedTabControl;
+            Assert(host != null, "The new tool host was not placed in the dock group.");
+            Assert(host != null && host.Items.Count == 2, "The saved tools were not added to the host.");
+            Assert(host != null && host.Items.Contains(tools[0]) && host.Items.Contains(tools[1]),
+                "The host does not contain the expected tools.");
+            Assert(host != null && ReferenceEquals(host.SelectedItem, tools[0]),
+                "The first restored tool was not selected.");
+            Assert(source.Items.Count == 0, "Tool restore should not modify the source control.");
+        }
+
+        static void UsesChineseToolNames()
+        {
+            var plugin = new TabLayoutPlugin();
+            Assert(plugin.Name == "布局记忆", "Unexpected TabLayout tool button name: " + plugin.Name);
         }
 
         static void SwitchesBattleTemplateWhenInitializedChanges()
@@ -467,5 +544,10 @@ namespace TabLayoutTests
             public string Orientation { get; set; }
             public bool HasAerialRaid { get; set; }
         }
+    }
+
+    internal sealed class TestTool
+    {
+        public string Name { get; set; }
     }
 }

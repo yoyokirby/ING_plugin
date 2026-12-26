@@ -11,6 +11,7 @@ namespace Sakuno.KanColle.Amatsukaze.Plugin.TabLayout
     internal sealed class TabLayoutToolPane : UserControl
     {
         readonly TextBlock _dockStatus;
+        readonly TextBlock _toolStatus;
         readonly SortieTabDockController _dockController;
 
         public TabLayoutToolPane()
@@ -26,7 +27,7 @@ namespace Sakuno.KanColle.Amatsukaze.Plugin.TabLayout
 
             panel.Children.Add(new TextBlock
             {
-                Text = "TabLayout",
+                Text = "布局记忆",
                 FontSize = 16,
                 FontWeight = FontWeights.Bold,
                 Margin = new Thickness(0, 0, 0, 4),
@@ -34,7 +35,7 @@ namespace Sakuno.KanColle.Amatsukaze.Plugin.TabLayout
 
             panel.Children.Add(new TextBlock
             {
-                Text = "只影响出击 Tab 的界面布局；主界面、其他 Tab 和 ING 的全局布局设置不变。",
+                Text = "出击 Tab 的 A/B 布局只影响出击 Tab 的内容；右侧停靠和侧栏工具记忆只记录你手动摆好的位置与宽度，不修改 ING 的全局布局设置。",
                 TextWrapping = TextWrapping.Wrap,
                 Margin = new Thickness(0, 0, 0, 12),
             });
@@ -92,6 +93,28 @@ namespace Sakuno.KanColle.Amatsukaze.Plugin.TabLayout
                 TextWrapping = TextWrapping.Wrap,
             });
 
+            panel.Children.Add(new TextBlock
+            {
+                Text = "启动时恢复侧栏工具",
+                FontSize = 14,
+                FontWeight = FontWeights.Bold,
+                Margin = new Thickness(0, 14, 0, 4),
+            });
+
+            _toolStatus = new TextBlock
+            {
+                Text = _dockController.GetToolDockStatusText(),
+                TextWrapping = TextWrapping.Wrap,
+                Margin = new Thickness(0, 0, 0, 6),
+            };
+            panel.Children.Add(_toolStatus);
+
+            panel.Children.Add(new TextBlock
+            {
+                Text = "打开工具页后把工具标签拖到右侧分栏并保持打开，插件会记住；下次启动会自动重新打开这些工具。工具和出击 Tab 在同一个右侧分栏时会一起恢复；只停靠工具也可以。把工具拖回下方标签栏或关闭后，会从记录中移除。",
+                TextWrapping = TextWrapping.Wrap,
+            });
+
             horizontal.Checked += OnModeChecked;
             vertical.Checked += OnModeChecked;
             _dockController.StateChanged += OnDockStateChanged;
@@ -139,6 +162,7 @@ namespace Sakuno.KanColle.Amatsukaze.Plugin.TabLayout
         void OnDockStateChanged(object sender, EventArgs e)
         {
             _dockStatus.Text = _dockController.GetStatusText();
+            _toolStatus.Text = _dockController.GetToolDockStatusText();
         }
     }
 }
