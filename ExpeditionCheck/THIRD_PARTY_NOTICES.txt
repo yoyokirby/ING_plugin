@@ -1,0 +1,15 @@
+ExpeditionCheck includes code and data adapted from KantaiHomo.
+
+KantaiHomo
+Copyright (c) 2025 Hipper
+License: MIT (see THIRD_PARTY_LICENSE.txt)
+https://github.com/CsCesium/KantaiHomo
+
+Adapted portions:
+- expedition check logic from entry/src/main/ets/features/expedition/expeditionCheck.ts
+- expedition requirement data from
+  entry/src/main/resources/rawfile/data/expedition_req.json
+- list/detail layout from the ExpeditionCheckPanel component
+
+The TypeScript reference was ported to C# for ING. ING's live fleets,
+ships and equipment data are used instead of KantaiHomo's state layer.

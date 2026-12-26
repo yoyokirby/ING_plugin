@@ -59,6 +59,7 @@ $testExe = Join-Path $testDirFull 'QuestEnhanceTests.exe'
 
 & $csc /nologo /codepage:65001 /target:exe ('/out:' + $testExe) `
     ('/r:' + (Join-Path $testDirFull 'HeavenlyWind.Plugin.QuestEnhance.dll')) `
+    ('/r:' + (Join-Path $testDirFull 'HeavenlyWind.Base.dll')) `
     ('/r:' + (Join-Path $testDirFull 'HeavenlyWind.Extensibility.dll')) `
     ('/r:' + (Join-Path $testDirFull 'HeavenlyWind.Game.dll')) `
     ('/r:' + (Join-Path $testDirFull 'Sakuno.Base.dll')) `

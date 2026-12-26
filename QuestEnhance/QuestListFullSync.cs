@@ -86,8 +86,13 @@ namespace Sakuno.KanColle.Amatsukaze.Plugin.QuestEnhance
 
                 var game = KanColleGame.Current;
                 var questManager = game != null && game.Port != null ? game.Port.Quests : null;
+                var rawData = info.Data as RawQuestList;
 
-                if (TryReplaceForFullList(info.Parameters, info.Data as RawQuestList, questManager))
+                // Compensate for ING 1.17 not knowing newer api_category
+                // values before its parser creates Quest objects.
+                QuestListCategoryNormalizer.NormalizeForIng(rawData);
+
+                if (TryReplaceForFullList(info.Parameters, rawData, questManager))
                     QuestEnhanceLog.Write("Full quest list (api_tab_id=0): replaced the quest table before ING's parser.");
             }
             catch (Exception exception)

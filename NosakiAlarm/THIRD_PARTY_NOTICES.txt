@@ -1,0 +1,15 @@
+NosakiAlarm includes logic adapted from KantaiHomo.
+
+KantaiHomo
+Copyright (c) 2025 Hipper
+License: MIT (see THIRD_PARTY_LICENSE.txt)
+https://github.com/CsCesium/KantaiHomo
+
+Adapted portions:
+- Nosaki fleet eligibility rules from
+  entry/src/main/ets/features/alerts/module/harborTimer.ts
+- the 15/30 minute shared Nosaki stage schedule and port/formation reset
+  behavior from harborTimer.ts and the harbor reminder notes
+
+The TypeScript reference was ported to C# for ING. ING's live fleet and ship
+data are used instead of KantaiHomo's state layer.

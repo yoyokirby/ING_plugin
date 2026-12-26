@@ -67,14 +67,31 @@ $arguments = @(
     ('/r:' + (Join-Path $wpfDir 'PresentationFramework.dll'))
     ('/r:' + (Join-Path $wpfDir 'PresentationCore.dll'))
     ('/r:' + (Join-Path $wpfDir 'WindowsBase.dll'))
+    ('/resource:' + (Join-Path $projectDir 'QuestRequirements.json') + ',QuestEnhance.QuestRequirements.json')
+    ('/resource:' + (Join-Path $projectDir 'BasicString.json') + ',QuestEnhance.BasicString.json')
+    ('/resource:' + (Join-Path $projectDir 'quest_ship_classes.json') + ',QuestEnhance.QuestShipClasses.json')
     (Join-Path $projectDir 'AssemblyInfo.cs')
     (Join-Path $projectDir 'QuestEnhanceLog.cs')
     (Join-Path $projectDir 'QuestListFullSync.cs')
     (Join-Path $projectDir 'QuestBlockSettings.cs')
+    (Join-Path $projectDir 'QuestFeatureSettings.cs')
     (Join-Path $projectDir 'QuestBlockProxyFilter.cs')
     (Join-Path $projectDir 'QuestBlockDisplay.cs')
     (Join-Path $projectDir 'QuestEnhanceRuntimeHook.cs')
     (Join-Path $projectDir 'QuestResetService.cs')
+    (Join-Path $projectDir 'QuestDataFiles.cs')
+    (Join-Path $projectDir 'QuestKanxySettings.cs')
+    (Join-Path $projectDir 'QuestKanxySynchronizer.cs')
+    (Join-Path $projectDir 'QuestShipData.cs')
+    (Join-Path $projectDir 'QuestRequirementData.cs')
+    (Join-Path $projectDir 'QuestRequirementStore.cs')
+    (Join-Path $projectDir 'QuestCategoryRules.cs')
+    (Join-Path $projectDir 'QuestListCategoryNormalizer.cs')
+    (Join-Path $projectDir 'QuestTextReplacer.cs')
+    (Join-Path $projectDir 'QuestTextRuntime.cs')
+    (Join-Path $projectDir 'QuestExtraStringOverlay.cs')
+    (Join-Path $projectDir 'QuestTitleStore.cs')
+    (Join-Path $projectDir 'QuestDisplayService.cs')
     (Join-Path $projectDir 'QuestEnhanceToolPane.cs')
     (Join-Path $projectDir 'QuestEnhancePlugin.cs')
 )
@@ -82,6 +99,10 @@ $arguments = @(
 & $csc @arguments
 if ($LASTEXITCODE -ne 0) {
     throw "Compilation failed with exit code $LASTEXITCODE."
+}
+
+foreach ($dataFile in @('QuestRequirements.json', 'BasicString.json')) {
+    Copy-Item (Join-Path $projectDir $dataFile) (Join-Path $OutputDir $dataFile) -Force
 }
 
 Write-Host "Built: $outputDll"

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Text;
@@ -8,7 +9,21 @@ namespace Sakuno.KanColle.Amatsukaze.Plugin.QuestEnhance
     internal static class QuestEnhanceLog
     {
         static readonly object Sync = new object();
+        static readonly HashSet<string> WrittenKeys = new HashSet<string>(StringComparer.Ordinal);
         static readonly string LogPath = BuildLogPath();
+
+        internal static void WriteOnce(string key, string message)
+        {
+            lock (Sync)
+            {
+                if (WrittenKeys.Contains(key))
+                    return;
+
+                WrittenKeys.Add(key);
+            }
+
+            Write(message);
+        }
 
         internal static void Write(string message)
         {

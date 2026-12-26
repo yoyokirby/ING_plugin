@@ -69,6 +69,7 @@ namespace Sakuno.KanColle.Amatsukaze.Plugin.QuestEnhance
                     delegate
                     {
                         QuestBlockDisplay.FilterAfterQuestList(gameInformation, questsViewModel);
+                        QuestDisplayService.Instance.RefreshAfterQuestList();
                     });
 
                 _initialized = true;
@@ -77,6 +78,7 @@ namespace Sakuno.KanColle.Amatsukaze.Plugin.QuestEnhance
                 // Apply the currently saved settings if quests were already
                 // loaded in this process.
                 QuestBlockDisplay.RebuildFromTable();
+                QuestDisplayService.Instance.RefreshAfterQuestList();
 
                 QuestEnhanceLog.Write("Quest display filter callback installed after QuestsViewModel.");
             }

@@ -8,14 +8,12 @@ using System.Text;
 namespace Sakuno.KanColle.Amatsukaze.Plugin.QuestEnhance
 {
     /// <summary>
-    /// Rewrites questlist responses at the Fiddler proxy layer while the master
-    /// switch is enabled. The browser/game itself and ING's parser both consume
-    /// these responses, so blocked api_no entries disappear from the native game
-    /// quest screen and from ING's quest views.
-    ///
-    /// Only top-level entries of api_list and api_c_list are removed. Nested
-    /// "api_no" values (for example quest reward selection IDs) are unrelated
-    /// to quest IDs and are left untouched.
+    /// Rewrites questlist responses at the Fiddler proxy layer before the
+    /// browser/game and ING's parser consume them. It removes blocked top-level
+    /// api_no entries from api_list/api_c_list, and (independently of whether
+    /// blocking is enabled) applies BasicString replacements to api_detail
+    /// descriptions only. Nested "api_no" values (for example reward selection
+    /// IDs) and api_title titles are left untouched.
     /// </summary>
     internal static class QuestBlockProxyFilter
     {
@@ -57,28 +55,47 @@ namespace Sakuno.KanColle.Amatsukaze.Plugin.QuestEnhance
         {
             try
             {
-                if (session == null || !QuestBlockSettings.Instance.IsFilterActive)
+                if (session == null)
+                    return;
+
+                ISet<int> blockedIDs = null;
+                if (QuestBlockSettings.Instance.IsFilterActive)
+                    blockedIDs = new HashSet<int>(QuestBlockSettings.Instance.GetIDsSnapshot());
+
+                var descriptionReplacer = QuestTextRuntime.Current;
+                if ((blockedIDs == null || blockedIDs.Count == 0) && descriptionReplacer == null)
                     return;
 
                 int removedFromList;
                 int removedFromCList;
-                if (!TryFilterResponse(
+                int replacedDescriptions;
+                if (!TryProcessResponse(
                     session,
-                    true,
-                    new HashSet<int>(QuestBlockSettings.Instance.GetIDsSnapshot()),
+                    blockedIDs,
+                    descriptionReplacer,
                     out removedFromList,
-                    out removedFromCList))
+                    out removedFromCList,
+                    out replacedDescriptions))
                 {
                     return;
                 }
 
-                QuestEnhanceLog.Write(
-                    "Filtered questlist response: removed " + removedFromList +
-                    " from api_list, " + removedFromCList + " from api_c_list.");
+                if (removedFromList > 0 || removedFromCList > 0)
+                {
+                    QuestEnhanceLog.Write(
+                        "Filtered questlist response: removed " + removedFromList +
+                        " from api_list, " + removedFromCList + " from api_c_list.");
+                }
+
+                if (replacedDescriptions > 0)
+                {
+                    QuestEnhanceLog.Write(
+                        "Replaced quest descriptions in questlist response: " + replacedDescriptions);
+                }
             }
             catch (Exception exception)
             {
-                QuestEnhanceLog.Write("Quest block BeforeResponse failed: " + exception);
+                QuestEnhanceLog.Write("Quest block/text BeforeResponse failed: " + exception);
             }
         }
 
@@ -111,6 +128,31 @@ namespace Sakuno.KanColle.Amatsukaze.Plugin.QuestEnhance
             if (!enabled || blockedIDs == null || blockedIDs.Count == 0)
                 return false;
 
+            int replacedDescriptions;
+            return TryProcessResponse(
+                session,
+                blockedIDs,
+                null,
+                out removedFromList,
+                out removedFromCList,
+                out replacedDescriptions);
+        }
+
+        internal static bool TryProcessResponse(
+            Session session,
+            ISet<int> blockedIDs,
+            QuestTextReplacer descriptionReplacer,
+            out int removedFromList,
+            out int removedFromCList,
+            out int replacedDescriptions)
+        {
+            removedFromList = 0;
+            removedFromCList = 0;
+            replacedDescriptions = 0;
+
+            if ((blockedIDs == null || blockedIDs.Count == 0) && descriptionReplacer == null)
+                return false;
+
             if (session == null || !IsQuestListRequest(session) || session.responseCode != 200)
                 return false;
 
@@ -137,7 +179,7 @@ namespace Sakuno.KanColle.Amatsukaze.Plugin.QuestEnhance
             }
             catch (Exception exception)
             {
-                QuestEnhanceLog.Write("Unable to parse questlist response for blocking: " + exception.Message);
+                QuestEnhanceLog.Write("Unable to parse questlist response: " + exception.Message);
                 return false;
             }
 
@@ -149,10 +191,20 @@ namespace Sakuno.KanColle.Amatsukaze.Plugin.QuestEnhance
             if (apiData == null)
                 return false;
 
-            removedFromList = FilterQuestArray(apiData["api_list"] as JArray, blockedIDs);
-            removedFromCList = FilterQuestArray(apiData["api_c_list"] as JArray, blockedIDs);
+            if (blockedIDs != null && blockedIDs.Count > 0)
+            {
+                removedFromList = FilterQuestArray(apiData["api_list"] as JArray, blockedIDs);
+                removedFromCList = FilterQuestArray(apiData["api_c_list"] as JArray, blockedIDs);
+            }
 
-            if (removedFromList == 0 && removedFromCList == 0)
+            if (descriptionReplacer != null)
+            {
+                replacedDescriptions =
+                    ReplaceQuestDescriptions(apiData["api_list"] as JArray, descriptionReplacer) +
+                    ReplaceQuestDescriptions(apiData["api_c_list"] as JArray, descriptionReplacer);
+            }
+
+            if (removedFromList == 0 && removedFromCList == 0 && replacedDescriptions == 0)
                 return false;
 
             // Keep the rewritten body ASCII-only, as the original game server
@@ -190,6 +242,40 @@ namespace Sakuno.KanColle.Amatsukaze.Plugin.QuestEnhance
             }
 
             return removed;
+        }
+
+        static int ReplaceQuestDescriptions(JArray array, QuestTextReplacer replacer)
+        {
+            if (array == null)
+                return 0;
+
+            var replacedCount = 0;
+            foreach (var token in array)
+            {
+                var item = token as JObject;
+                if (item == null)
+                    continue;
+
+                var detailToken = item["api_detail"];
+                if (detailToken == null || detailToken.Type != JTokenType.String)
+                    continue;
+
+                int category;
+                if (!TryReadQuestID(item["api_category"], out category))
+                    continue;
+
+                var original = (string)detailToken;
+                var replaced = replacer.ReplaceForApiDescription(original, category);
+                if (string.Equals(original, replaced, StringComparison.Ordinal))
+                    continue;
+
+                // Only api_detail is rewritten. The user explicitly asked that
+                // game-page titles stay untouched.
+                item["api_detail"] = replaced;
+                replacedCount++;
+            }
+
+            return replacedCount;
         }
 
         static bool TryReadQuestID(JToken token, out int questID)
