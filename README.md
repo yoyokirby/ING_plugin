@@ -20,19 +20,27 @@ SortieReconLog：在战斗剧透画面提示6-3的航空侦查资源结果，以
 
 TabLayout：允许在不影响主界面的情况下修改战斗剧透画面的横竖排版，并记忆当前布局和挂靠插件窗口，重启后自动恢复布局。
 
-QuestEnhance：加载任务列表时自动刷掉在其他客户端已提交的任务，与其他(如手机端)并用时重刷任务无需重启浏览器。并提供按id屏蔽任务功能(默认关闭)。支持出击海域关键字替换和出击阵容检查(默认关闭)。
+QuestEnhance：加载任务列表时自动刷掉在其他客户端已提交的任务，与其他(如手机端)并用时重刷任务无需重启浏览器。并提供按id屏蔽任务功能(默认关闭)。支持出击海域关键字替换和出击阵容检查(默认关闭)。<br>
+<img width="195" height="143" alt="image" src="https://github.com/user-attachments/assets/c483e28c-21d6-4832-8d72-1a4bd38ae9d2" /><br>
+<img width="725" height="163" alt="image" src="https://github.com/user-attachments/assets/424d398f-017a-458d-bacd-fe323df36971" />
 
-RoutePrediction：出击路线预测。
+RoutePrediction：出击路线预测。<br>
+<img width="513" height="678" alt="image" src="https://github.com/user-attachments/assets/42096bed-ccc2-4afc-9d3d-4b0c8ef1bcc0" />
 
-ExpeditionCheck：远征成功率检查。
+ExpeditionCheck：远征成功率检查。<br>
+<img width="518" height="775" alt="image" src="https://github.com/user-attachments/assets/e73fb893-2266-4657-a0dc-b9bc1222c5e5" />
 
-SlotItemCheck：自定义装备数量检查，用于检查周期型拆装备任务要求。
+SlotItemCheck：自定义装备数量检查，用于检查周期型拆装备任务要求。<br>
+<img width="520" height="668" alt="image" src="https://github.com/user-attachments/assets/05a6d2f9-4fe2-484e-983d-7375a635d368" />
 
-NosakiAlarm：基于明石倒计时接口，支持野埼的15/30分钟倒计时。
+NosakiAlarm：基于明石倒计时接口，支持野埼的15/30分钟倒计时。<br>
+<img width="198" height="83" alt="image" src="https://github.com/user-attachments/assets/99929213-8aec-4a9b-9b46-8999b72f0691" />
 
-UseItemCheck：查看当前拥有的道具数量。
+UseItemCheck：查看当前拥有的道具数量。<br>
+<img width="481" height="870" alt="image" src="https://github.com/user-attachments/assets/2ef1aaf9-b147-4f91-867f-9766191ba79f" />
 
-ShipAndFleetAdvancedStatus：支持显示舰船开幕反潜、喷进弹幕、对空CI、射程。支持计算舰队触接率、夜侦率、对空CI率、烟幕率、两种TP运输值(在总属性值中)。各项数据可分别开关显示。
+ShipAndFleetAdvancedStatus：支持显示舰船开幕反潜、喷进弹幕、对空CI、射程。支持计算舰队触接率、夜侦率、对空CI率、烟幕率、两种TP运输值(在总属性值中)。各项数据可分别开关显示。<br>
+<img width="593" height="210" alt="image" src="https://github.com/user-attachments/assets/4990af58-4843-46e8-9040-3e7e362f87c5" />
 
 ## 1. 目录
 
