@@ -1,0 +1,16 @@
+RoutePrediction includes code and data adapted from KantaiHomo.
+
+KantaiHomo
+Copyright (c) 2025 Hipper
+License: MIT (see THIRD_PARTY_LICENSE.txt)
+https://github.com/CsCesium/KantaiHomo
+
+Adapted portions:
+- route prediction model, rule dispatch, decision helpers, fleet/los logic
+  and chart layout from entry/src/main/ets/features/routePrediction
+- normal-map route atlas from entry/src/main/resources/rawfile/data/routes.json
+  (the atlas itself credits KCNav / TsunDB as its data sources)
+- node icons from entry/src/main/resources/rawfile/icons/node
+
+The TypeScript reference was ported to C# for ING. ING's live first-fleet,
+ship, equipment and map data are used instead of KantaiHomo's state layer.
